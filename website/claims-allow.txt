@@ -1,0 +1,15 @@
+# Structural numbers only: paper identifier, section and version numbers, years, license versions,
+# the Section 5 setup parameters (privacy budgets 0.5, b = 2, k = 10, L = 1), prior labels, axis ticks.
+2502.13314
+4
+4.0
+4.1
+5
+2023
+0.5
+2
+10
+60
+1000
+2502
+13314

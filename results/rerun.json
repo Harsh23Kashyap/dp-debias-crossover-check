@@ -1,0 +1,36 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock, CPython 3.13.14), no new build; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory so existing __pycache__ is not read, PYTHONNOUSERSITE=1",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/tmp/s132-pycache-empty PYTHONNOUSERSITE=1 python3 -m prt heavy -- ./environment/.venv/bin/python -B -c \"import sys; sys.path.insert(0,'./scripts'); import run_extension_amend1 as a; a.sealed.main('results/rerun-1')\""
+ ],
+ "original": "results/extension-amend-1",
+ "rerun_dir": "results/rerun-1",
+ "compared": [
+  "cells.json/<cell>/crossover",
+  "cells.json/<cell>/peak_n",
+  "cells.json/<cell>/peak_ratio",
+  "cells.json/<cell>/ratio_300",
+  "cells.json/<cell>/curve/*/sd_mu",
+  "cells.json/<cell>/curve/*/sd_mss",
+  "summary.json/crossover_exact",
+  "summary.json/crossover_range_exact",
+  "summary.json/any_exact_within_13pm1",
+  "summary.json/crossover_appendix_b1"
+ ],
+ "excluded_fields": [
+  "summary.json/seconds",
+  "progress.jsonl/t",
+  "cells.json/<cell>/rel_bias_g (checked by the validator, not in the protocol tolerance)"
+ ],
+ "tolerances": {
+  "crossover": "exact",
+  "peak_n": "exact",
+  "sd_mu, sd_mss, peak_ratio, ratio_300": "1e-10 relative"
+ },
+ "cells_compared": 18,
+ "max_relative_difference": 0.0,
+ "bitwise_identical_cells_json": true,
+ "matched": true,
+ "differences": []
+}

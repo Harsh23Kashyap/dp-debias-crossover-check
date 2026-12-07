@@ -1,0 +1,452 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/rerun-1/cells.json": "04d170a85808fb6bda1a45aa4c7fc77c3f0223db8ca3c229feb7ebd5d6966edd",
+  "results/rerun-1/summary.json": "f12e37d6bccd1c1eac389d6e6e24d683e676019128cffc733baedf02f47060fc",
+  "results/rerun-1/progress.jsonl": "6ed1a8f3ca2045cedc84655c61064bd82f921bc71f84e3e6253375d819c90ef9"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cell membership is the 9 x 2 protocol cohort",
+   "ok": true,
+   "detail": "18 of 18 expected, 0 extra"
+  },
+  {
+   "name": "SD(M_U) strictly decreasing in n in every cell",
+   "ok": true,
+   "detail": "18 of 18 cells"
+  },
+  {
+   "name": "log SD(M_U) second difference below 0.1 on n = 0 to 120",
+   "ok": true,
+   "detail": "18 of 18 cells"
+  },
+  {
+   "name": "every cell has the 125-point protocol grid in order",
+   "ok": true,
+   "detail": "125 points per cell"
+  },
+  {
+   "name": "control SD(M_SS) identical in all 18 cells (does not depend on mu)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SD(M_SS) strictly decreasing in n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "point_1/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_1/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_1/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_1/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_1/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_1/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_1/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_2/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_2/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_2/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_2/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_2/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_2/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_2/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_3/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_3/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_3/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_3/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_3/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_3/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_3/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_5/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_5/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_5/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_5/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_5/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_5/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_5/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_10/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_10/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_10/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_10/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_10/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_10/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_10/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_20/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_20/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_20/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_20/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_20/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_20/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_20/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_50/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "point_50/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "point_50/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "point_50/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "point_50/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "point_50/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "point_50/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "uniform_1_10/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "uniform_1_10/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "uniform_1_10/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "uniform_1_10/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "uniform_1_10/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "uniform_1_10/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "uniform_1_10/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "uniform_1_1000/exact: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 6, recomputed 6"
+  },
+  {
+   "name": "uniform_1_1000/exact: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 33/15.9301, recomputed 33/15.9301"
+  },
+  {
+   "name": "uniform_1_1000/exact: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "uniform_1_1000/exact: mechanism check |E[g] n - 1| < 1e-9 at n = 1, 13, 100",
+   "ok": true,
+   "detail": "max 2.49e-60"
+  },
+  {
+   "name": "uniform_1_1000/appendix_b1: stored crossover equals recomputed",
+   "ok": true,
+   "detail": "stored 48, recomputed 48"
+  },
+  {
+   "name": "uniform_1_1000/appendix_b1: peak n and ratio recomputed",
+   "ok": true,
+   "detail": "stored 64/8.17979, recomputed 64/8.17979"
+  },
+  {
+   "name": "uniform_1_1000/appendix_b1: ratio at n = 300 recomputed",
+   "ok": true,
+   "detail": "1.897113251"
+  },
+  {
+   "name": "summary crossover_exact matches recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary crossover_appendix_b1 matches recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary crossover_range_exact matches recomputed primary endpoint",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "summary any_exact_within_13pm1 matches recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl has 18 lines, one per cell, crossovers equal to cells.json",
+   "ok": true,
+   "detail": "18 lines"
+  },
+  {
+   "name": "ratio at n = 300 within 0.01 of 6/sqrt(10)",
+   "ok": true,
+   "detail": "min 1.8971, max 1.8971, limit 1.8974"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two n rows in one curve",
+   "rejected": true
+  },
+  {
+   "name": "score change: SD(M_U) at n = 3 set to 1.0",
+   "rejected": true
+  },
+  {
+   "name": "score change: SD(M_U) at n = 40 times 1.5",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one cell",
+   "rejected": true
+  },
+  {
+   "name": "membership change: add an unregistered prior",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap exact and appendix_b1 for point_10",
+   "rejected": true
+  },
+  {
+   "name": "summary primary endpoint changed to 3",
+   "rejected": true
+  },
+  {
+   "name": "control SD(M_SS) changed in one cell",
+   "rejected": true
+  },
+  {
+   "name": "stored crossover changed to 13",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "crossover_exact": {
+   "point_1": 6,
+   "point_2": 6,
+   "point_3": 6,
+   "point_5": 6,
+   "point_10": 6,
+   "point_20": 6,
+   "point_50": 6,
+   "uniform_1_10": 6,
+   "uniform_1_1000": 6
+  },
+  "crossover_appendix_b1": {
+   "point_1": 48,
+   "point_2": 48,
+   "point_3": 48,
+   "point_5": 48,
+   "point_10": 48,
+   "point_20": 48,
+   "point_50": 48,
+   "uniform_1_10": 48,
+   "uniform_1_1000": 48
+  },
+  "primary_endpoint": 0,
+  "any_exact_in_12_to_14": false,
+  "any_appendix_b1_in_12_to_14": false,
+  "protocol_label": "tie"
+ }
+}

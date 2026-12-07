@@ -1,0 +1,177 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Under the exact fit, the crossover was n = 6 for 9 of 9 priors, a range of 0, so the sealed protocol labels the result a tie.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/summary.json#/crossover_range_exact",
+    "results/extension-validation.json#/passed"
+   ],
+   "display_values": [
+    "6",
+    "9",
+    "0"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The tie is forced by the objective: in our fit the prior enters only as a constant that is orthogonal to every free column, and the coefficients for cbar = 1.0 and cbar = 0.02 differ by exactly 0.0.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/cbar-invariance.txt"
+   ],
+   "display_values": [
+    "1.0",
+    "0.02",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The paper reports a crossover at n = 13; 0 of 9 priors under the exact fit give a crossover in 12 to 14.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/summary.json#/any_exact_within_13pm1"
+   ],
+   "display_values": [
+    "13",
+    "0",
+    "9",
+    "12",
+    "14"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Read with b = 1, as the appendix writes the Newton step, the extension gives a crossover at n = 48 for 9 of 9 priors.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/summary.json#/crossover_appendix_b1"
+   ],
+   "display_values": [
+    "1",
+    "48",
+    "9"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Under the exact fit, the peak ratio SD(M_SS)/SD(M_U) is 15.93 at n = 33 and the ratio at n = 300 is 1.8971, against a reported peak near 15 and about 1.9.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/cells.json#/point_1~1exact/peak_ratio",
+    "results/extension-amend-1/cells.json#/point_1~1exact/ratio_300"
+   ],
+   "display_values": [
+    "15.93",
+    "33",
+    "300",
+    "1.8971",
+    "15",
+    "1.9"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Under the appendix_b1 fit, the peak ratio is 8.18 at n = 64.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/cells.json#/point_1~1appendix_b1/peak_ratio"
+   ],
+   "display_values": [
+    "8.18",
+    "64"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Under the exact fit, the relative bias of g at n = 1, 13 and 100 is below 1e-59 for 9 of 9 priors; the appendix_b1 fit has bias -0.287 at n = 1 and -0.00925 at n = 13.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/cells.json#/point_1~1exact/rel_bias_g",
+    "results/extension-amend-1/cells.json#/point_1~1appendix_b1/rel_bias_g"
+   ],
+   "display_values": [
+    "1",
+    "13",
+    "100",
+    "1e-59",
+    "9",
+    "-0.287",
+    "-0.00925"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "At n = 0, our SD(M_U) is 12.21 against about 29 read from the paper's Figure 1, and both SDs stay above 1 only through n = 14 against the reported 19.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/summary.json#/sd_n0/mu",
+    "results/baseline/summary.json#/both_over_1_through"
+   ],
+   "display_values": [
+    "0",
+    "12.21",
+    "29",
+    "1",
+    "1",
+    "14",
+    "19"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separately written validator passed 77 of 77 checks and rejected 9 of 9 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed"
+   ],
+   "display_values": [
+    "77",
+    "77",
+    "9",
+    "9"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun gave 18 of 18 cells with 0 differences.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "18",
+    "18",
+    "0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The first sealed run exited 1 after 19.2 s because the runner wrote progress before creating its output directory; an amendment fixed this without editing any sealed file.",
+   "label": "actual local execution",
+   "evidence": [
+    "AMENDMENT-1.md",
+    "results/extension-attempt-1/heavy.log"
+   ],
+   "display_values": [
+    "1",
+    "19.2"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The full extension took 249.1 s for 18 of 18 cells.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-amend-1/summary.json#/seconds"
+   ],
+   "display_values": [
+    "249.1",
+    "18",
+    "18"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Debiasing a mean from a noisy count: a reproduction study</title>
+  <meta name="description" content="An independent reproduction and extension of Section 5 of Debiasing Functions of Private Statistics in Postprocessing, with a case explorer for the fitted curves">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Noisy count review</p>
+    <p class="meta">Reproduction study of arXiv 2502.13314v4, Section 5</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="sheet" hidden>
+      <h2>The saved results could not be loaded</h2>
+      <p>The page reads one file, data.json, built from the validated run. The request failed or the file was not valid JSON. Retry, or reload the page.</p>
+      <button id="retry" type="button" class="primary">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">When does an unbiased estimate of a mean beat a simpler one, if the count it divides by is noisy?</h1>
+          <p>Differential privacy often releases a sum and a count, each with Laplace noise. Dividing one by the other gives a biased mean, because the noisy count sits in the denominator. Calmon, Du, Dwork, Finley and Franguridi build an estimator, M_U, whose result is exactly unbiased, and compare its spread with a simpler mechanism, M_SS. Section 5 asks at what sample size n the unbiased one also becomes the more accurate one.</p>
+          <p><a class="primary" href="#explorer">Open the case explorer</a></p>
+        </div>
+        <div class="sheet lead-sheet" aria-labelledby="paper-says">
+          <h2 id="paper-says">What the paper reports in Section 5</h2>
+          <dl class="pair-list">
+            <dt>Crossover</dt><dd>SD(M_U) falls below SD(M_SS) from <span class="fig">n = 13</span></dd>
+            <dt>Peak ratio</dt><dd>SD(M_SS)/SD(M_U) peaks <span class="fig">near 15</span></dd>
+            <dt>Large n</dt><dd>The ratio settles <span class="fig">about 1.9</span></dd>
+          </dl>
+          <h2 class="sub">Our run of the same setting, exact fit</h2>
+          <p class="claim" data-claim="C5"></p>
+          <p class="claim" data-claim="C10"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="paper">
+        <h2 id="paper">The paper</h2>
+        <div class="prose">
+          <p>The goal is an estimate of a mean that stays unbiased after privacy noise is added to both the sum and the count. The naive estimate multiplies the noisy sum by 1 over the noisy count, and 1 over a noisy number is biased.</p>
+          <p>The method in plain terms: replace 1 over the noisy count with a function g whose expected value, over the count's Laplace noise, is exactly 1 over the true count. For counts at or above a threshold L the paper gives g in closed form. Below L it uses a polynomial of degree k, fitted by least squares against a measure mu over counts. M_U multiplies the noisy sum by g of the noisy count. M_SS is a comparison mechanism from Kamath et al. 2023 with a closed-form standard deviation.</p>
+          <p>Section 5 fixes both privacy budgets at 0.5, the true mean at 0.5, L = 1 and k = 10, and plots both standard deviations for n up to 300. The paper does not state which mu it used for that fit.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="repro">
+        <h2 id="repro">What we reproduced</h2>
+        <p class="prose">No author code is released. We reimplemented both mechanisms in NumPy, SciPy and mpmath from the paper's algorithms and appendix, and ran them locally.</p>
+        <div class="stack-grid">
+          <div class="sheet">
+            <h3>Large n and the peak, exact fit</h3>
+            <p class="claim" data-claim="C5"></p>
+          </div>
+          <div class="sheet">
+            <h3>Small n, baseline run with a uniform prior on q = 1 to 300</h3>
+            <p class="claim" data-claim="C8"></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="study">
+        <h2 id="study">Our extension: does the unstated prior move the crossover?</h2>
+        <p class="prose">Because mu is not stated, we fitted the extension under 9 priors and two readings of the fit, and recorded where SD(M_U) first stays below SD(M_SS). Our crossover differs from the paper's. We treat that as a difference in setup between our reimplementation and the authors' computation; its cause is not established.</p>
+        <div class="stack-grid pairs">
+          <div class="sheet">
+            <h3>Exact fit (b = 2), 9 priors</h3>
+            <p class="claim" data-claim="C1"></p>
+            <p class="claim" data-claim="C3"></p>
+          </div>
+          <div class="sheet">
+            <h3>Why the prior cannot matter in our exact fit</h3>
+            <p class="claim" data-claim="C2"></p>
+          </div>
+          <div class="sheet">
+            <h3>Appendix reading (b = 1), 9 priors</h3>
+            <p class="claim" data-claim="C4"></p>
+            <p class="claim" data-claim="C6"></p>
+          </div>
+          <div class="sheet">
+            <h3>Bias of g, both fits</h3>
+            <p class="claim" data-claim="C7"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="explorer" aria-labelledby="explorer-title" tabindex="-1">
+        <h2 id="explorer-title">Case explorer: 9 priors by 2 fits</h2>
+        <p class="prose">Each case is one stored cell of the extension run. Pick a prior and a fit, read its curves and figures, compare it with the paper and with the other fit, then save the case as a record that website/tools/check_export.py verifies against this page's data.</p>
+        <div class="explorer">
+          <form class="controls" aria-label="Choose a case" onsubmit="return false">
+            <label for="prior">Prior mu</label>
+            <select id="prior"></select>
+            <fieldset>
+              <legend>Fit</legend>
+              <label class="choice"><input type="radio" name="fit" value="exact" id="fit-exact"> Exact fit (b = 2)</label>
+              <label class="choice"><input type="radio" name="fit" value="appendix_b1" id="fit-b1"> Appendix reading (b = 1)</label>
+            </fieldset>
+            <label class="choice"><input type="checkbox" id="compare"> Overlay the other fit</label>
+            <div class="row">
+              <button type="button" id="play">Trace curves</button>
+              <button type="button" id="reset">Show full curves</button>
+            </div>
+            <p class="muted" id="playstate" aria-live="polite">idle</p>
+            <button type="button" id="export" class="primary">Save case record</button>
+          </form>
+          <figure class="chart-wrap">
+            <div id="chart" class="scroll-region chart-scroll" role="region" aria-label="Chart of standard deviation over sample size" tabindex="0"></div>
+            <figcaption id="chart-caption" class="muted"></figcaption>
+          </figure>
+          <div class="sheet result" id="result" aria-live="polite"></div>
+        </div>
+        <div class="scroll-region" role="region" aria-label="Comparison table" tabindex="0">
+          <table id="compare-table"></table>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more">
+        <h2 id="more">Methods, limits and evidence</h2>
+        <details>
+          <summary>Methods</summary>
+          <div class="prose">
+            <p>Both standard deviations are computed in closed form or by mpmath quadrature at 60 digits; nothing is simulated, so there are no seeds. The exact fit uses the noise scale b = 2 inside the extension, as the privacy budget implies. The appendix reading uses b = 1 inside the extension polynomial, as the appendix's Newton step is written, and b = 2 elsewhere. The crossover is the first n from which SD(M_U) is at or below SD(M_SS) at every later grid point.</p>
+            <p>The protocol was sealed before the run. The first sealed run failed for a reason unrelated to the result; an amendment fixed it without editing a sealed file.</p>
+            <p class="claim" data-claim="C11"></p>
+            <p class="claim" data-claim="C12"></p>
+          </div>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul class="prose">
+            <li>The objective in our fit is our reading of Section 4.1 and the appendix. If the authors used another objective, the prior could matter and the difference from n = 13 could be a reimplementation error.</li>
+            <li>The paper's values were read by eye from its figures.</li>
+            <li>One setting only: k = 10, privacy budgets of 0.5. Privacy guarantees were not checked.</li>
+            <li>Kamath et al. 2023 Theorem D.6, the source of M_SS, was not read.</li>
+            <li>No independent closed-form recomputation of either standard deviation outside our own code.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <div class="prose">
+            <p class="claim" data-claim="C9"></p>
+            <p class="claim" data-claim="C10"></p>
+            <p>The rerun matching cannot catch a defect in the objective, because the computation is deterministic and would reproduce it exactly.</p>
+            <p>This page reads data.json, written only from validated results; its build fails if a validation did not pass or a validated file changed. <span id="provenance" class="mono"></span></p>
+          </div>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul class="prose">
+            <li>Calmon, Du, Dwork, Finley and Franguridi, Debiasing Functions of Private Statistics in Postprocessing, <a href="https://arxiv.org/abs/2502.13314">arXiv 2502.13314v4</a>, CC BY-SA 4.0. Our figures are recomputed, not copied.</li>
+            <li>Our code and results are an independent reimplementation; no author code exists to compare against.</li>
+            <li>Design guidance: unslop by Damir Sokolovsky, CC BY 4.0, credited in THIRD_PARTY_NOTICES.md.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Debiasing Functions of Private Statistics in Postprocessing; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

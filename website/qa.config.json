@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-132-case"],
+  "steps": [
+    {"name": "choose appendix fit", "actions": [{"click": "#fit-b1"}], "expect": [{"text": ["#result", "n = 48"]}, {"text": ["#compare-table tr.selected", "8.18 at n = 64"]}]},
+    {"name": "choose another prior", "actions": [{"select": ["#prior", "uniform_1_1000"]}], "expect": [{"text": ["#result", "Uniform on q = 1 to 1000"]}]},
+    {"name": "compare with the other fit", "actions": [{"click": "#compare"}], "expect": [{"count": ["#chart path.line-other", 1]}]},
+    {"name": "back to exact fit", "actions": [{"click": "#fit-exact"}], "expect": [{"text": ["#result", "n = 6"]}, {"text": ["#result", "15.93 at n = 33"]}]},
+    {"name": "open limits", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "#compare"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

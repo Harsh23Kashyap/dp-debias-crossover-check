@@ -1,0 +1,36 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension_amend1.py (wrapped in prt.integrity.run_with_receipt)",
+ "started": "2026-12-02T03:26:59+0530",
+ "finished": "2026-12-02T03:31:09+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-amend-1/summary.json",
+  "results/extension-amend-1/cells.json",
+  "results/extension-amend-1/progress.jsonl",
+  "results/extension-amend-1-receipts/extension-run.json.gz"
+ ],
+ "receipts": 2,
+ "amendment": "AMENDMENT-1.md",
+ "first_attempt": {
+  "command": "same prt heavy call on scripts/run_extension.py",
+  "started": "2026-12-02T03:25:26+0530",
+  "finished": "2026-12-02T03:25:51+0530",
+  "exit_code": 1,
+  "error": "FileNotFoundError on results/extension/progress.jsonl",
+  "kept": [
+   "results/extension-attempt-1/extension-run.json.gz",
+   "results/extension-attempt-1/heavy.log"
+  ]
+ },
+ "primary_result": {
+  "crossover_range_exact": 0,
+  "target": ">= 3",
+  "met": false,
+  "protocol_label": "tie (range of 1 or less)",
+  "crossover_exact_all_priors": 6,
+  "crossover_appendix_b1_all_priors": 48,
+  "any_within_12_to_14": false
+ },
+ "observation": "fit_extension returns identical coefficients for cbar 1.0 and 0.02; every exact cell and every appendix_b1 cell is bit-identical across the 9 priors. Not diagnosed in this stage."
+}

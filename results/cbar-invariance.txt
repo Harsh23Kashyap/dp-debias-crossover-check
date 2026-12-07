@@ -1,0 +1,24 @@
+Diagnosis of the cbar invariance (authored diagnostic, Stage 12, 2026-12-02)
+
+Command (actual local execution, under 1 s):
+environment/.venv/bin/python -B -c "
+import sys; sys.path.insert(0,'src'); import debias as d, mpmath as mp
+a=d.fit_extension(1.0,2.0); c=d.fit_extension(0.02,2.0)
+print('max coef diff', max(abs(x-y) for x,y in zip(a,c)))
+b=mp.mpf(2); mom=lambda r:(-1)**r*mp.factorial(r)*b**(r+1)
+print('max |F^T M e0|', max(abs(mom(j)-b**2*j*(j-1)*mom(j-2)) for j in range(3,11)))
+"
+
+Output:
+max coef diff 0.0
+max |F^T M e0| 0.0
+
+Reading: in src/debias.py fit_extension, cbar enters only as a shift of the constant term, p0[0] -= cbar.
+The free columns of the least-squares problem are g_j = (u)^j - b^2 j (j-1) (u)^(j-2) for j = 3..10.
+Their weighted inner product with the constant 1 under the weight e^(u/b) on u < 0 is
+m(j) - b^2 j (j-1) m(j-2), with m(r) = (-1)^r r! b^(r+1), which is 0 for every j.
+So the constant direction is orthogonal to every free column, the solve for c_3..c_10 does not see cbar,
+and the fitted polynomial is the same for every prior. This is an exact property of the objective as
+implemented, not a numerical defect. It follows that the sealed hypothesis (prior moves the crossover)
+could not be supported under this objective: the crossover range of 0 is forced by construction.
+Not checked: whether this objective is the one the paper intends; a different objective could depend on the prior.

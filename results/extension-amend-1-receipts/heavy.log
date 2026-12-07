@@ -1,0 +1,31 @@
+
+{
+ "crossover_exact": {
+  "point_1": 6,
+  "point_2": 6,
+  "point_3": 6,
+  "point_5": 6,
+  "point_10": 6,
+  "point_20": 6,
+  "point_50": 6,
+  "uniform_1_10": 6,
+  "uniform_1_1000": 6
+ },
+ "crossover_range_exact": 0,
+ "any_exact_within_13pm1": false,
+ "crossover_appendix_b1": {
+  "point_1": 48,
+  "point_2": 48,
+  "point_3": 48,
+  "point_5": 48,
+  "point_10": 48,
+  "point_20": 48,
+  "point_50": 48,
+  "uniform_1_10": 48,
+  "uniform_1_1000": 48
+ },
+ "seconds": 249.1
+}
+
+RC 0 SECONDS 250.076
+exit=0

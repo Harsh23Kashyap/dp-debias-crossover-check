@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "./scripts/run_extension.py", line 64, in <module>
+    main(*sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^^
+  File "./scripts/run_extension.py", line 49, in main
+    integrity.append_progress(progress, {"cell": f"{name}/{fit}", "crossover": r["crossover"], "t": round(time.time() - started, 1)})
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../../toolkit/prt/integrity.py", line 110, in append_progress
+    with open(path, "a") as f:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './results/extension/progress.jsonl'
+
+
+RC 1 SECONDS 19.217
+exit=1
