@@ -51,7 +51,7 @@ The extension runner refuses to start unless results/freeze.json matches the sea
 
 Our code is MIT (LICENSE). The paper is CC BY-SA 4.0; we quote only its reported values. Dependencies and design credits are in DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
-This project was built with AI assistance and checked by running the code. It is an independent study and is not affiliated with or endorsed by the paper's authors or their institutions.
+This project was checked by running the code. It is an independent study and is not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
