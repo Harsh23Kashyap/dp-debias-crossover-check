@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Debiasing a mean from a noisy count: a reproduction study</title>
   <meta name="description" content="An independent reproduction and extension of Section 5 of Debiasing Functions of Private Statistics in Postprocessing, with a case explorer for the fitted curves">
@@ -17,14 +16,15 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="sheet" hidden>
-      <h2>The saved results could not be loaded</h2>
-      <p>The page reads one file, data.json, built from the validated run. The request failed or the file was not valid JSON. Retry, or reload the page.</p>
+      <h2>Couldn’t load the saved results</h2>
+      <p>Check your connection and try again.</p>
       <button id="retry" type="button" class="primary">Retry</button>
     </div>
     <div id="app" hidden>
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
-          <h1 id="question">When does an unbiased estimate of a mean beat a simpler one, if the count it divides by is noisy?</h1>
+          <h1 id="question">When does debiasing help a mean calculated from a noisy count?</h1>
+      <p><strong>The crossover was six observations under all nine priors in this fit. The paper reports 13, and the cause of that difference is still open.</strong></p>
           <p>Differential privacy often releases a sum and a count, each with Laplace noise. Dividing one by the other gives a biased mean, because the noisy count sits in the denominator. Calmon, Du, Dwork, Finley and Franguridi build an estimator, M_U, whose result is exactly unbiased, and compare its spread with a simpler mechanism, M_SS. Section 5 asks at what sample size n the unbiased one also becomes the more accurate one.</p>
           <p><a class="primary" href="#explorer">Open the case explorer</a></p>
         </div>

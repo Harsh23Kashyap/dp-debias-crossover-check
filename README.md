@@ -1,5 +1,7 @@
 # Debiasing private statistics: a check of the Section 5 crossover
 
+[Open the interactive study](https://harsh23kashyap.github.io/dp-debias-crossover-check/)
+
 This project reimplements Section 5 of Calmon, Du, Dwork, Finley and Franguridi, "Debiasing Functions of Private Statistics in Postprocessing" (arXiv 2502.13314v4), and tests one extension. The authors released no code; everything here is our own NumPy, SciPy and mpmath code, run locally.
 
 ## Question
